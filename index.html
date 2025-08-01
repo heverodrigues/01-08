@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>addEventListener - Novos Exemplos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>addEventListener - Novos Exemplos</h1>
+    <p>
+      Aqui mostramos três novos exemplos de uso do <strong>addEventListener</strong>, com ações diferentes.
+    </p>
+
+    <!-- Botões e elementos -->
+    <button id="btnIncreaseFont">Aumentar Fonte</button>
+    <p id="textToResize">Este texto vai aumentar de tamanho.</p>
+
+    <button id="btnToggleVisibility">Mostrar/Esconder Texto</button>
+    <p id="textToggle">Você pode esconder ou mostrar este parágrafo.</p>
+
+    <button id="btnAddItem">Adicionar Item à Lista</button>
+    <ul id="itemList">
+      <li>Item 1</li>
+      <li>Item 2</li>
+    </ul>
+
+    <!-- Código exibido -->
+    <h3>Código JavaScript:</h3>
+    <pre><code id="jsCode">
+// Esperar até que o DOM esteja carregado
+document.addEventListener("DOMContentLoaded", function() {
+  const btnIncreaseFont = document.getElementById('btnIncreaseFont');
+  const textToResize = document.getElementById('textToResize');
+
+  const btnToggleVisibility = document.getElementById('btnToggleVisibility');
+  const textToggle = document.getElementById('textToggle');
+
+  const btnAddItem = document.getElementById('btnAddItem');
+  const itemList = document.getElementById('itemList');
+
+  // Aumentar a fonte
+  btnIncreaseFont.addEventListener('click', function() {
+    textToResize.style.fontSize = '28px';
+  });
+
+  // Mostrar/Esconder
+  btnToggleVisibility.addEventListener('click', function() {
+    textToggle.style.display = textToggle.style.display === 'none' ? 'block' : 'none';
+  });
+
+  // Adicionar item
+  btnAddItem.addEventListener('click', function() {
+    const newItem = document.createElement('li');
+    newItem.textContent = 'Novo item';
+    itemList.appendChild(newItem);
+  });
+});
+    </code></pre>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
